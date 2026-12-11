@@ -337,6 +337,8 @@ details.more-cars[open] summary{margin-bottom:14px}
 .tape--a{--r:-4deg;transform:rotate(var(--r));animation-delay:.2s}
 .tape--b{--r:3.5deg;transform:rotate(var(--r));animation-delay:.45s;background:#ffc400}
 .tape--b span{animation-direction:reverse;animation-duration:26s}
+.idrive .wip-tapes{display:none;position:absolute;inset:0;z-index:3;pointer-events:none}
+@media (max-width:900px){.wip-band{display:none}.idrive .wip-tapes{display:block}.idrive .tape{left:-40%;right:-40%}}
 @keyframes tape-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes tape-in{from{opacity:0;transform:rotate(var(--r)) scale(1.08)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
 .make-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
