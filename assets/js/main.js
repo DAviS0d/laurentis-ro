@@ -178,4 +178,31 @@
       }
     });
   }
+
+  /* ---- Înscriere tester CarPlay / Android Auto Unlock → WhatsApp (numărul de pe pagina BMW) ---- */
+  const tester = document.getElementById('tester-form');
+  if (tester) {
+    const TESTER_WA = '40750703608';
+    tester.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!tester.reportValidity()) return;
+      const d = new FormData(tester);
+      const v = k => (d.get(k) || '').toString().trim();
+      const lines = [
+        'Salut! Vreau să mă înscriu ca tester pentru CarPlay / Android Auto Unlock.',
+        '',
+        `Nume: ${v('nume') || '-'}`,
+        `Telefon: ${v('telefon') || '-'}`,
+        `Mașina: ${v('masina') || '-'}${v('an') ? ' (' + v('an') + ')' : ''}`,
+        `VIN: ${v('vin').toUpperCase() || '-'}`,
+        `Oraș: ${v('oras') || '-'}`,
+        `Sistem: ${v('sistem') || '-'}`,
+        `Telefon folosit: ${v('telefon_tip') || '-'}`,
+        `Instalare: ${v('instalare') || '-'}`,
+      ];
+      if (v('mesaj')) lines.push('', `Detalii: ${v('mesaj')}`);
+      lines.push('', 'Sunt de acord să testez și să dau feedback.');
+      window.open(`https://wa.me/${TESTER_WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  }
 })();
