@@ -1,0 +1,6 @@
+# Cloudflare Pages: adresa de test *.pages.dev nu se indexează în Google
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
