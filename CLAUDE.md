@@ -45,5 +45,5 @@ Albumul „Atelierul de muzica - Laurentis Sound” = poze cu atelierul nou (bun
 
 ## Următorii pași
 1. GitHub: FĂCUT, repo privat github.com/DAviS0d/laurentis-ro (branch main). Pe laptop: instalat Git + gh, `gh auth login`, `gh repo clone DAviS0d/laurentis-ro`.
-2. Previzualizare: Cloudflare Pages legat de repo (adresă *.pages.dev, are noindex prin `_headers`); fiecare push pe main se publică automat. Apoi mutat DNS-ul laurentis.ro pe Cloudflare Pages.
+2. Previzualizare ACUM: GitHub Pages, repo făcut public → https://davis0d.github.io/laurentis-ro/ . Paginile au temporar `<meta name="robots" content="noindex">` marcat TEMP-NOINDEX — DE SCOS la lansarea pe laurentis.ro. Alternativ, mai târziu: Cloudflare Pages legat de repo (adresă *.pages.dev, are noindex prin `_headers`); fiecare push pe main se publică automat. Apoi mutat DNS-ul laurentis.ro pe Cloudflare Pages.
 3. Completat cu proprietarul: program, an înființare, poveste „Despre noi”, acord pentru recenzii cu nume.
