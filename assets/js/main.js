@@ -1,6 +1,24 @@
 (() => {
   const PHONE_WA = '40745322712';
   const EMAIL = 'office@laurentis.ro';
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const T = EN ? {
+    close: 'Close', prev: 'Previous photo', next: 'Next photo',
+    quoteHello: 'Hello! I would like a quote from Laurentis Sound.',
+    name: 'Name', phone: 'Phone', car: 'Car', interest: 'Interested in', details: 'Details',
+    quoteSubject: 'Quote request',
+    testerHello: 'Hi! I would like to sign up as a tester for CarPlay / Android Auto Unlock.',
+    vin: 'VIN', city: 'City', system: 'System', phoneUsed: 'Phone used', install: 'Installation',
+    agree: 'I agree to test and give feedback.'
+  } : {
+    close: 'Închide', prev: 'Poza anterioară', next: 'Poza următoare',
+    quoteHello: 'Bună ziua! Aș dori o ofertă de la Laurentis Sound.',
+    name: 'Nume', phone: 'Telefon', car: 'Mașina', interest: 'Mă interesează', details: 'Detalii',
+    quoteSubject: 'Cerere ofertă',
+    testerHello: 'Salut! Vreau să mă înscriu ca tester pentru CarPlay / Android Auto Unlock.',
+    vin: 'VIN', city: 'Oraș', system: 'Sistem', phoneUsed: 'Telefon folosit', install: 'Instalare',
+    agree: 'Sunt de acord să testez și să dau feedback.'
+  };
 
   /* ---- Meniu mobil ---- */
   const menuBtn = document.querySelector('.menu-btn');
@@ -74,10 +92,10 @@
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-hidden', 'true');
     lb.innerHTML = `
-      <button class="lightbox__btn lightbox__close" aria-label="Închide"><svg><use href="#i-close"/></svg></button>
-      <button class="lightbox__btn lightbox__prev" aria-label="Poza anterioară"><svg><use href="#i-arrow"/></svg></button>
+      <button class="lightbox__btn lightbox__close" aria-label="${T.close}"><svg><use href="#i-close"/></svg></button>
+      <button class="lightbox__btn lightbox__prev" aria-label="${T.prev}"><svg><use href="#i-arrow"/></svg></button>
       <figure><img alt=""><figcaption></figcaption></figure>
-      <button class="lightbox__btn lightbox__next" aria-label="Poza următoare"><svg><use href="#i-arrow"/></svg></button>`;
+      <button class="lightbox__btn lightbox__next" aria-label="${T.next}"><svg><use href="#i-arrow"/></svg></button>`;
     document.body.appendChild(lb);
     const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
     let list = [], idx = 0, lastFocus = null;
@@ -153,14 +171,14 @@
         form.querySelector(`input[name="servicii"][value="${CSS.escape(v)}"]`).dataset.label
       );
       const lines = [
-        'Bună ziua! Aș dori o ofertă de la Laurentis Sound.',
+        T.quoteHello,
         '',
-        `Nume: ${d.get('nume') || '-'}`,
-        `Telefon: ${d.get('telefon') || '-'}`,
-        `Mașina: ${d.get('masina') || '-'}${d.get('an') ? ' (' + d.get('an') + ')' : ''}`,
-        `Mă interesează: ${servicii.length ? servicii.join(', ') : '-'}`,
+        `${T.name}: ${d.get('nume') || '-'}`,
+        `${T.phone}: ${d.get('telefon') || '-'}`,
+        `${T.car}: ${d.get('masina') || '-'}${d.get('an') ? ' (' + d.get('an') + ')' : ''}`,
+        `${T.interest}: ${servicii.length ? servicii.join(', ') : '-'}`,
       ];
-      if (d.get('mesaj')) lines.push('', `Detalii: ${d.get('mesaj')}`);
+      if (d.get('mesaj')) lines.push('', `${T.details}: ${d.get('mesaj')}`);
       return lines.join('\n');
     };
 
@@ -171,7 +189,7 @@
       const msg = buildMessage();
       if (via === 'email') {
         const d = new FormData(form);
-        const subject = `Cerere ofertă – ${d.get('masina') || 'Laurentis Sound'}`;
+        const subject = `${T.quoteSubject} – ${d.get('masina') || 'Laurentis Sound'}`;
         location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       } else {
         window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
@@ -189,19 +207,19 @@
       const d = new FormData(tester);
       const v = k => (d.get(k) || '').toString().trim();
       const lines = [
-        'Salut! Vreau să mă înscriu ca tester pentru CarPlay / Android Auto Unlock.',
+        T.testerHello,
         '',
-        `Nume: ${v('nume') || '-'}`,
-        `Telefon: ${v('telefon') || '-'}`,
-        `Mașina: ${v('masina') || '-'}${v('an') ? ' (' + v('an') + ')' : ''}`,
-        `VIN: ${v('vin').toUpperCase() || '-'}`,
-        `Oraș: ${v('oras') || '-'}`,
-        `Sistem: ${v('sistem') || '-'}`,
-        `Telefon folosit: ${v('telefon_tip') || '-'}`,
-        `Instalare: ${v('instalare') || '-'}`,
+        `${T.name}: ${v('nume') || '-'}`,
+        `${T.phone}: ${v('telefon') || '-'}`,
+        `${T.car}: ${v('masina') || '-'}${v('an') ? ' (' + v('an') + ')' : ''}`,
+        `${T.vin}: ${v('vin').toUpperCase() || '-'}`,
+        `${T.city}: ${v('oras') || '-'}`,
+        `${T.system}: ${v('sistem') || '-'}`,
+        `${T.phoneUsed}: ${v('telefon_tip') || '-'}`,
+        `${T.install}: ${v('instalare') || '-'}`,
       ];
-      if (v('mesaj')) lines.push('', `Detalii: ${v('mesaj')}`);
-      lines.push('', 'Sunt de acord să testez și să dau feedback.');
+      if (v('mesaj')) lines.push('', `${T.details}: ${v('mesaj')}`);
+      lines.push('', T.agree);
       window.open(`https://wa.me/${TESTER_WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }

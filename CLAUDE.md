@@ -14,6 +14,13 @@ Site de prezentare pentru **Laurentis Sound**, magazin + atelier car audio & mul
 - `_redirects` (Netlify/Cloudflare Pages) mută URL-urile vechi (`galerie*.html`) spre paginile noi. `sitemap.xml`, `robots.txt`, JSON-LD `AutoPartsStore` în `index.html`.
 - Previzualizare: orice server static în rădăcină (ex. `npx serve`, `python -m http.server`). Fonturile și YouTube pot să nu meargă pe `file://`.
 
+## Versiunea în engleză
+- `en/`: index.html, services.html, work.html, contact.html, bmw-carplay-android-auto.html (căi `../assets/...`). Orice modificare de conținut pe o pagină RO se face și în pagina EN corespunzătoare.
+- Header: buton `.lang-switch` (EN pe paginile RO, RO pe cele EN) + link în footer; `<link rel="alternate" hreflang>` în head; sitemap.xml are perechile ro/en.
+- `main.js` alege textele (mesaje WhatsApp, etichete galerie) după `<html lang>`.
+- Meniul trece în ☰ sub 1300px (încape cu butonul de limbă).
+- `404.html` autonom (merge și pe GitHub Pages în /laurentis-ro/, și pe laurentis.ro).
+
 ## Date confirmate
 - Tel 0745 322 712 (are WhatsApp — confirmat pe pagina de Facebook), fix 0350 808 369 (neconfirmat dacă mai e activ), office@laurentis.ro.
 - Facebook: facebook.com/LaurentisSound (~460 urmăritori, 100% recomandă din 8 recenzii). YouTube: @Laurentis_Sound.

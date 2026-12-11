@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.laurentis.ro/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://www.laurentis.ro/servicii.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://www.laurentis.ro/lucrari.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://www.laurentis.ro/contact.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://www.laurentis.ro/bmw-carplay-android-auto.html</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.laurentis.ro/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/"/></url>
+  <url><loc>https://www.laurentis.ro/servicii.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/servicii.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/services.html"/></url>
+  <url><loc>https://www.laurentis.ro/lucrari.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/lucrari.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/work.html"/></url>
+  <url><loc>https://www.laurentis.ro/contact.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/contact.html"/></url>
+  <url><loc>https://www.laurentis.ro/bmw-carplay-android-auto.html</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/bmw-carplay-android-auto.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/bmw-carplay-android-auto.html"/></url>
+  <url><loc>https://www.laurentis.ro/en/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/"/></url>
+  <url><loc>https://www.laurentis.ro/en/services.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/servicii.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/services.html"/></url>
+  <url><loc>https://www.laurentis.ro/en/work.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/lucrari.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/work.html"/></url>
+  <url><loc>https://www.laurentis.ro/en/contact.html</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/contact.html"/></url>
+  <url><loc>https://www.laurentis.ro/en/bmw-carplay-android-auto.html</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.laurentis.ro/bmw-carplay-android-auto.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.laurentis.ro/en/bmw-carplay-android-auto.html"/></url>
 </urlset>

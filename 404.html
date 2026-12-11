@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagina nu există — Laurentis Sound</title>
+<meta name="theme-color" content="#0b0c0f">
+<style>
+  /* Pagina 404 e autonomă (fără căi relative), pentru că serverul o afișează la orice adresă greșită */
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 60% at 50% 0%,rgba(59,163,255,.18),transparent 70%),#0b0c0f;color:#ecedf0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+  main{max-width:560px}
+  .code{font:800 clamp(5rem,20vw,9rem)/1 "Barlow Condensed",Impact,system-ui,sans-serif;letter-spacing:.02em;color:#3ba3ff;text-shadow:0 0 50px rgba(59,163,255,.45);margin:0}
+  h1{font-size:1.6rem;margin:.4em 0 .2em}
+  p{color:#a3a7b3;margin:0 0 6px}
+  .en{margin-top:4px;font-size:.95rem}
+  .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;color:#03101e;background:#3ba3ff}
+  a.btn.ghost{background:transparent;color:#ecedf0;border:1px solid rgba(255,255,255,.18)}
+  a.btn.wa{background:#1fae5b;color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <p class="code">404</p>
+  <h1>Pagina asta nu există</h1>
+  <p>Poate a fost mutată, odată cu site-ul nou. Hai înapoi la pagina principală.</p>
+  <p class="en" lang="en">This page doesn't exist. Head back to the home page.</p>
+  <div class="row">
+    <a class="btn" data-to="" href="/">Pagina principală</a>
+    <a class="btn ghost" data-to="en/" href="/en/" lang="en">English</a>
+    <a class="btn wa" href="https://wa.me/40745322712" rel="noopener">WhatsApp 0745 322 712</a>
+  </div>
+</main>
+<script>
+  // Pe GitHub Pages site-ul stă în /laurentis-ro/, pe laurentis.ro stă în rădăcină
+  (function () {
+    var base = location.pathname.indexOf('/laurentis-ro/') === 0 ? '/laurentis-ro/' : '/';
+    document.querySelectorAll('[data-to]').forEach(function (a) { a.href = base + a.getAttribute('data-to'); });
+  })();
+</script>
+</body>
+</html>
