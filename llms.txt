@@ -15,7 +15,7 @@
 - [Acasă](https://www.laurentis.ro/): prezentare, servicii, lucrări recente, recenzii, branduri
 - [Servicii](https://www.laurentis.ro/servicii.html): detalii pe fiecare serviciu și întrebări frecvente
 - [Lucrări](https://www.laurentis.ro/lucrari.html): galerie foto, clipuri și lista mașinilor pe care am lucrat
-- [CarPlay și Android Auto pe BMW](https://www.laurentis.ro/bmw-carplay-android-auto.html): activare CarPlay și Android Auto pe BMW, MINI, Rolls-Royce și Toyota Supra (wireless pe NBT EVO, USB pe NBT/ID4), de la 380 lei, la atelier sau remote
+- [CarPlay și Android Auto pe BMW](https://www.laurentis.ro/bmw-carplay-android-auto.html): activare CarPlay și Android Auto pe BMW, MINI, Rolls-Royce și Toyota cu NBT EVO (wireless pe NBT EVO, USB pe NBT/ID4), de la 380 lei, la atelier sau remote
 - [Contact](https://www.laurentis.ro/contact.html): telefon, WhatsApp, hartă, formular de cerere ofertă
 
 ## Servicii
@@ -27,7 +27,7 @@
 - Lumini ambientale LED statice și dinamice
 - Alarme auto, stații radio CB și antene (montaj și calibrare), evacuări electronice Thor
 
-- Specialitate BMW (și MINI, Rolls-Royce, Toyota GR Supra, care folosesc sistemul iDrive BMW; soluție în dezvoltare activă): activare doar din software a Apple CarPlay și Android Auto: wireless pe iDrive NBT EVO (Android Auto custom), prin cablu USB pe unitățile NBT mai vechi (ID4), pe ecranul original. Prețuri: 450 lei la atelier, 430 lei instalare remote, 380 lei licență de activare pentru instalare proprie.
+- Specialitate BMW (și MINI, Rolls-Royce, modelele Toyota făcute în parteneriat cu BMW, care folosesc sistemul iDrive BMW; soluție în dezvoltare activă): activare doar din software a Apple CarPlay și Android Auto: wireless pe iDrive NBT EVO (Android Auto custom), prin cablu USB pe unitățile NBT mai vechi (ID4), pe ecranul original. Prețuri: 450 lei la atelier, 430 lei instalare remote, 380 lei licență de activare pentru instalare proprie.
 
 ## Zonă deservită
 

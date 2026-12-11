@@ -326,6 +326,19 @@ details.more-cars[open] summary{margin-bottom:14px}
 .wip-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:#ffcf5a;background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.35)}
 .wip-dot{width:8px;height:8px;border-radius:50%;background:#ffb938;box-shadow:0 0 0 0 rgba(255,185,56,.6);animation:wip 1.8s ease-out infinite}
 @keyframes wip{0%{box-shadow:0 0 0 0 rgba(255,185,56,.6)}100%{box-shadow:0 0 0 10px rgba(255,185,56,0)}}
+/* două benzi galbene de șantier peste ecranul desenat */
+.wip-tapes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tape{position:absolute;left:-14%;right:-14%;top:50%;height:40px;margin-top:-20px;overflow:hidden;display:flex;align-items:center;
+  background:#ffd21f;color:#111;box-shadow:0 10px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.25);
+  animation:tape-in .7s cubic-bezier(.2,1.4,.4,1) both}
+.tape::before,.tape::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,#111 0 10px,#ffd21f 10px 20px)}
+.tape::before{top:0}.tape::after{bottom:0}
+.tape span{display:block;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.08em;line-height:1;animation:tape-run 22s linear infinite}
+.tape--a{--r:-14deg;transform:rotate(var(--r));animation-delay:.2s}
+.tape--b{--r:11deg;transform:rotate(var(--r));animation-delay:.45s;background:#ffc400}
+.tape--b span{animation-direction:reverse;animation-duration:26s}
+@keyframes tape-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tape-in{from{opacity:0;transform:rotate(var(--r)) scale(1.35)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
 .make-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .make-chip{display:flex;flex-direction:column;gap:2px;padding:20px 22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
 .make-chip b{font-family:var(--head);font-size:1.5rem;letter-spacing:.02em;text-transform:uppercase}
