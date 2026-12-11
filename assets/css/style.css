@@ -323,8 +323,17 @@ details.more-cars[open] summary{margin-bottom:14px}
 .bmw-card p{color:var(--muted);margin:0;font-size:.95rem}
 .bmw-checks{grid-template-columns:repeat(2,1fr);gap:22px 36px;margin:0}
 .steps--3{grid-template-columns:repeat(3,1fr)}
+.price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{padding:28px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.price-card--hl{border-color:rgba(59,163,255,.55);background:radial-gradient(90% 90% at 100% 0%,rgba(59,163,255,.16),transparent 60%),var(--surface);box-shadow:0 20px 60px -30px rgba(59,163,255,.5)}
+.price-card h3{font-size:1.4rem;margin-bottom:4px}
+.price-card .price{margin:0 0 14px;color:var(--muted);font-size:1.1rem}
+.price-card .price b{font-family:var(--head);font-size:3rem;line-height:1;color:var(--text);margin-right:4px}
+.price-card--hl .price b{color:var(--brand)}
+.price-card p:last-child{color:var(--muted);margin:0;font-size:.95rem}
+.price-card .bmw-card__tag{align-self:flex-start}
 @media (max-width:900px){
-  .bmw-hero__grid,.bmw-cards,.bmw-checks,.steps--3{grid-template-columns:1fr}
+  .bmw-hero__grid,.bmw-cards,.bmw-checks,.steps--3,.price-cards{grid-template-columns:1fr}
   .idrive{max-width:460px}
 }
 
