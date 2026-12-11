@@ -23,23 +23,51 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "AutoPartsStore",
+  "@type": ["AutoPartsStore", "AutoRepair"],
   "@id": "https://www.laurentis.ro/#business",
   "name": "Laurentis Sound",
-  "description": "Magazin și atelier specializat în montajul și vânzarea de produse In Car Entertainment: car audio, multimedia, lumini ambientale, insonorizări, camere și senzori de parcare, alarme, stații CB.",
+  "alternateName": "Laurentis Sound – Atelierul de muzică",
+  "description": "Magazin și atelier car audio & multimedia în Râmnicu Vâlcea: navigații cu Apple CarPlay și Android Auto, camere trafic și de marșarier cu aspect OEM, senzori de parcare, sisteme audio, insonorizări, lumini ambientale, alarme, stații CB și evacuări electronice.",
   "url": "https://www.laurentis.ro/",
   "logo": "https://www.laurentis.ro/assets/img/logo-192.png",
-  "image": "https://www.laurentis.ro/assets/img/og-image.jpg",
+  "image": ["https://www.laurentis.ro/assets/img/og-image.jpg", "https://www.laurentis.ro/assets/img/fb/atelier2-0.jpg"],
   "telephone": "+40745322712",
   "email": "office@laurentis.ro",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Calea București nr. 265",
     "addressLocality": "Râmnicu Vâlcea",
+    "postalCode": "240291",
     "addressRegion": "Vâlcea",
     "addressCountry": "RO"
   },
-  "areaServed": ["Râmnicu Vâlcea", "Județul Vâlcea"],
+  "areaServed": [
+    {"@type": "City", "name": "Râmnicu Vâlcea"},
+    {"@type": "AdministrativeArea", "name": "Județul Vâlcea"},
+    {"@type": "City", "name": "Drăgășani"},
+    {"@type": "City", "name": "Horezu"},
+    {"@type": "City", "name": "Călimănești"},
+    {"@type": "City", "name": "Băile Olănești"},
+    {"@type": "City", "name": "Brezoi"},
+    {"@type": "City", "name": "Băbeni"}
+  ],
+  "knowsAbout": ["Apple CarPlay", "Android Auto", "car audio", "navigații auto Android", "camere trafic", "camere marșarier", "senzori de parcare", "insonorizare auto", "lumini ambientale auto", "stații CB", "procesoare DSP"],
+  "brand": ["Teyes", "Alpine", "Nakamichi", "Focal", "Hertz", "Audison", "JBL", "Pioneer", "Kenwood", "Clarion", "Steelmate"],
+  "award": "Medalie de aur Șoimii Comerțului 2025",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicii Laurentis Sound",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montaj navigații cu Apple CarPlay și Android Auto", "url": "https://www.laurentis.ro/servicii.html#navigatii"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montaj lumini ambientale auto", "url": "https://www.laurentis.ro/servicii.html#lumini-ambientale"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sisteme audio auto: difuzoare, subwoofere, amplificatoare, DSP", "url": "https://www.laurentis.ro/servicii.html#audio"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Insonorizări auto", "url": "https://www.laurentis.ro/servicii.html#insonorizari"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Camere trafic, camere marșarier și senzori de parcare", "url": "https://www.laurentis.ro/servicii.html#camere-senzori"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Montaj alarme auto", "url": "https://www.laurentis.ro/servicii.html#alarme"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Stații CB și antene: montaj și calibrare", "url": "https://www.laurentis.ro/servicii.html#statii-cb"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Evacuări electronice", "url": "https://www.laurentis.ro/servicii.html#evacuari"}}
+    ]
+  },
   "sameAs": [
     "https://www.facebook.com/LaurentisSound/",
     "https://www.youtube.com/@Laurentis_Sound"
@@ -109,7 +137,7 @@
       </div>
       <div class="hero__meta">
         <span><svg><use href="#i-store"/></svg>Magazin + atelier propriu</span>
-        <span><svg><use href="#i-check"/></svg>Consultanță gratuită</span>
+        <span><svg><use href="#i-check"/></svg>Consultanță înainte de montaj</span>
         <span><svg><use href="#i-award"/></svg>Dealer autorizat pentru mai multe mărci</span>
       </div>
     </div>

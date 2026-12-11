@@ -44,6 +44,11 @@ Albumul „Atelierul de muzica - Laurentis Sound” = poze cu atelierul nou (bun
 - v1 (4 pagini), apoi v2 cu poze FB: hero, lucrări recente, Despre (showroom), recenzii FB, galerie + listă mașini pe Lucrări, poze reale pe Servicii; navigațiile primele; camere trafic OEM și ceasuri digitale adăugate.
 
 ## Următorii pași
-1. GitHub: FĂCUT, repo privat github.com/DAviS0d/laurentis-ro (branch main). Pe laptop: instalat Git + gh, `gh auth login`, `gh repo clone DAviS0d/laurentis-ro`.
+1. GitHub: FĂCUT, repo (acum public, pentru GitHub Pages) github.com/DAviS0d/laurentis-ro (branch main). Pe laptop: instalat Git + gh, `gh auth login`, `gh repo clone DAviS0d/laurentis-ro`.
 2. Previzualizare ACUM: GitHub Pages, repo făcut public → https://davis0d.github.io/laurentis-ro/ . Paginile au temporar `<meta name="robots" content="noindex">` marcat TEMP-NOINDEX — DE SCOS la lansarea pe laurentis.ro. Alternativ, mai târziu: Cloudflare Pages legat de repo (adresă *.pages.dev, are noindex prin `_headers`); fiecare push pe main se publică automat. Apoi mutat DNS-ul laurentis.ro pe Cloudflare Pages.
-3. Completat cu proprietarul: program, an înființare, poveste „Despre noi”, acord pentru recenzii cu nume.
+3. Completat cu proprietarul: program, an înființare, poveste „Despre noi”, acord pentru recenzii cu nume, lista exactă a firmelor la care e dealer.
+
+## SEO + căutare AI (ChatGPT, Perplexity etc.)
+- Făcut: `robots.txt` permite explicit roboții AI; `llms.txt` = rezumatul firmei pentru AI; FAQ vizibil + schema FAQPage pe servicii.html; schema AutoPartsStore/AutoRepair extinsă în index.html (servicii, zonă, branduri, premiu). Fără aggregateRating (Google nu acceptă recenzii raportate de firmă despre ea însăși).
+- Nu inventa fapte (prețuri, termene, garanții, „gratuit”); pune doar ce e confirmat.
+- La lansare: scos TEMP-NOINDEX; Google Search Console + **Bing Webmaster Tools** (ChatGPT caută prin Bing) cu sitemap; **Google Business Profile** și **Bing Places** cu exact același nume/adresă/telefon; cerut clienților recenzii pe Google; adăugat `openingHours` în schema când avem programul.
