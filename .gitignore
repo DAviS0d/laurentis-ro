@@ -1,0 +1,13 @@
+# Sistem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor / local
+.vscode/
+.claude/settings.local.json
+node_modules/
+
+# Fișiere de lucru (poze brute, capturi)
+_raw/
+*.psd

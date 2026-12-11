@@ -1,0 +1,13 @@
+# Redirecționări de la site-ul vechi (2010) — funcționează pe Netlify și Cloudflare Pages
+/index.html              /                 301
+/galerie.html            /lucrari.html     301
+/galeriebmw.html         /lucrari.html     301
+/galerieptcruiser.html   /lucrari.html     301
+/galeriefiatdoblo.html   /lucrari.html     301
+/galeriefordmondeo.html  /lucrari.html     301
+/galeriefabia.html       /lucrari.html     301
+/galerieoctavia.html     /lucrari.html     301
+/galeriecaddy.html       /lucrari.html     301
+/galeriegolf5.html       /lucrari.html     301
+/galerietruck.html       /lucrari.html     301
+/galerieparctronic.html  /servicii.html#camere-senzori 301

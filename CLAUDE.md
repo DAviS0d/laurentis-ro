@@ -1,0 +1,49 @@
+# laurentis.ro — site nou pentru Laurentis Sound
+
+Site de prezentare pentru **Laurentis Sound**, magazin + atelier car audio & multimedia din Râmnicu Vâlcea
+(Calea București nr. 265, 240291). Utilizatorul (fiul proprietarului) scrie în română — răspunde în română.
+Înlocuiește site-ul vechi din 2010 (BlueSky Design, 3 pagini).
+
+## Tehnic
+- HTML/CSS/JS simplu, **fără build** (pe PC nu era Node). Se poate deschide direct sau servi static.
+- Pagini: `index.html`, `servicii.html`, `lucrari.html`, `contact.html`.
+- **Header, footer, sprite-ul de iconițe SVG și modalul video sunt copiate în fiecare pagină** — o modificare acolo se face în toate 4.
+- `assets/css/style.css` (tokens în `:root`: albastru `--brand:#3ba3ff` + cyan `--ice` — tatăl preferă albastru; logo-ul rămâne galben), `assets/css/fonts.css` (Barlow Condensed + Inter, găzduite local, cu latin-ext pentru diacritice).
+- `assets/js/main.js`: meniu mobil, reveal la scroll (doar cu clasa `js` pe `<html>`), video YouTube în modal (youtube-nocookie, se încarcă doar la click), filtre lucrări (`data-cat`), formular ofertă → mesaj precompletat pe WhatsApp (`wa.me/40745322712`) sau mailto.
+- `assets/img/lucrari/<videoId>.jpg` + `-sm.jpg` (640px) = miniaturi YouTube. Poze Facebook (când există) în `assets/img/fb/`.
+- `_redirects` (Netlify/Cloudflare Pages) mută URL-urile vechi (`galerie*.html`) spre paginile noi. `sitemap.xml`, `robots.txt`, JSON-LD `AutoPartsStore` în `index.html`.
+- Previzualizare: orice server static în rădăcină (ex. `npx serve`, `python -m http.server`). Fonturile și YouTube pot să nu meargă pe `file://`.
+
+## Date confirmate
+- Tel 0745 322 712 (are WhatsApp — confirmat pe pagina de Facebook), fix 0350 808 369 (neconfirmat dacă mai e activ), office@laurentis.ro.
+- Facebook: facebook.com/LaurentisSound (~460 urmăritori, 100% recomandă din 8 recenzii). YouTube: @Laurentis_Sound.
+- Dealer autorizat pentru mai multe mărci (pe site formulat general; lista exactă de cerut de la proprietar). Teyes Brand Ambassador, listat ca dealer pe soundhouse.ro. Mereu „CarPlay și Android Auto” împreună, niciodată doar CarPlay. Șoimii Comerțului 2025 medalie de aur, 9.8/10 din 47 recenzii.
+- Furnizori care apar des în albumele FB: Edotec.ro, Autodrop.ro, Sound House.
+
+## Ce arată Facebook (≈148 de albume = lucrări)
+Serviciul nr. 1 ca volum: **multimedia Android + camere marșarier** (zeci de mașini: Audi, BMW, VW, Toyota, Nissan, Dacia, Ford, Mercedes, utilitare).
+Altele: **camere trafic față/spate cu aspect OEM** (BYD Seal U, VW Tiguan 2025, BMW Seria 7, Toyota MR2), senzori parcare (Steelmate),
+difuzoare dedicate (Focal, Hertz, Audison), insonorizări mari (Peugeot Boxer — 69 poze, VW Multivan T5, Suzuki Vitara), lumini ambientale,
+ceasuri de bord digitale (Land Rover Discovery), camioane (Scania, Iveco + Clarion), bărci, moto, stații CB (Sirio, antene),
+audio vintage Technics (pasiunea proprietarului), evenimente: SIAB 2018, Oltenia Tuning Challenge, EDX 2025, Alarm Service Sinaia 2014.
+Albumul „Atelierul de muzica - Laurentis Sound” = poze cu atelierul nou (bun pentru „Despre noi”).
+
+## De confirmat cu proprietarul
+- Programul de lucru (pe FB apare doar „Închis acum”, fără ore).
+- Lista de branduri (dedusă din clipuri și rafturi).
+- Anul înființării / povestea pentru „Despre noi”.
+- Dacă recenziile de pe FB pot apărea pe site cu numele clienților.
+
+## Poze Facebook
+- 74 de originale în `D:\Laurentis Sound\fb-raw\` (în afara repo-ului, doar pe PC). Pe site: 37 alese, în `assets/img/fb/<nume>.jpg` (max 1600px) + `<nume>-sm.jpg` (640×480, decupat).
+- Fără poze cu numere de înmatriculare ale clienților și fără mașinile altora de la evenimente (SIAB, Oltenia Tuning).
+- Galerie cu lightbox: orice `<a data-photo href="mare.jpg" data-caption="...">` (main.js).
+- Lista „Mașini pe care am lucrat” din `lucrari.html` = titlurile albumelor de pe FB (109).
+
+## Făcut
+- v1 (4 pagini), apoi v2 cu poze FB: hero, lucrări recente, Despre (showroom), recenzii FB, galerie + listă mașini pe Lucrări, poze reale pe Servicii; navigațiile primele; camere trafic OEM și ceasuri digitale adăugate.
+
+## Următorii pași
+1. GitHub: repo privat `laurentis-ro` (Git + gh instalate pe PC; userul trebuie să ruleze `gh auth login`).
+2. Publicare: Cloudflare Pages sau Netlify legat de repo; mutat DNS-ul laurentis.ro.
+3. Completat cu proprietarul: program, an înființare, poveste „Despre noi”, acord pentru recenzii cu nume.
