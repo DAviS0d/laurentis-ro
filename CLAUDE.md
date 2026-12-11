@@ -44,6 +44,6 @@ Albumul „Atelierul de muzica - Laurentis Sound” = poze cu atelierul nou (bun
 - v1 (4 pagini), apoi v2 cu poze FB: hero, lucrări recente, Despre (showroom), recenzii FB, galerie + listă mașini pe Lucrări, poze reale pe Servicii; navigațiile primele; camere trafic OEM și ceasuri digitale adăugate.
 
 ## Următorii pași
-1. GitHub: repo privat `laurentis-ro` (Git + gh instalate pe PC; userul trebuie să ruleze `gh auth login`).
-2. Publicare: Cloudflare Pages sau Netlify legat de repo; mutat DNS-ul laurentis.ro.
+1. GitHub: FĂCUT, repo privat github.com/DAviS0d/laurentis-ro (branch main). Pe laptop: instalat Git + gh, `gh auth login`, `gh repo clone DAviS0d/laurentis-ro`.
+2. Previzualizare: Cloudflare Pages legat de repo (adresă *.pages.dev, are noindex prin `_headers`); fiecare push pe main se publică automat. Apoi mutat DNS-ul laurentis.ro pe Cloudflare Pages.
 3. Completat cu proprietarul: program, an înființare, poveste „Despre noi”, acord pentru recenzii cu nume.
