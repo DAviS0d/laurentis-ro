@@ -6,8 +6,8 @@ Site de prezentare pentru **Laurentis Sound**, magazin + atelier car audio & mul
 
 ## Tehnic
 - HTML/CSS/JS simplu, **fără build** (pe PC nu era Node). Se poate deschide direct sau servi static.
-- Pagini: `index.html`, `servicii.html`, `lucrari.html`, `contact.html`.
-- **Header, footer, sprite-ul de iconițe SVG și modalul video sunt copiate în fiecare pagină** — o modificare acolo se face în toate 4.
+- Pagini: `index.html`, `servicii.html`, `lucrari.html`, `contact.html`, `bmw-carplay-android-auto.html` (specialitatea userului: activare CarPlay + Android Auto custom pe BMW NBT EVO, CarPlay + Android Auto pe ID4 vechi; în meniu „BMW CarPlay”).
+- **Header, footer, sprite-ul de iconițe SVG și modalul video sunt copiate în fiecare pagină** — o modificare acolo se face în toate 5.
 - `assets/css/style.css` (tokens în `:root`: albastru `--brand:#3ba3ff` + cyan `--ice` — tatăl preferă albastru; logo-ul rămâne galben), `assets/css/fonts.css` (Barlow Condensed + Inter, găzduite local, cu latin-ext pentru diacritice).
 - `assets/js/main.js`: meniu mobil, reveal la scroll (doar cu clasa `js` pe `<html>`), video YouTube în modal (youtube-nocookie, se încarcă doar la click), filtre lucrări (`data-cat`), formular ofertă → mesaj precompletat pe WhatsApp (`wa.me/40745322712`) sau mailto.
 - `assets/img/lucrari/<videoId>.jpg` + `-sm.jpg` (640px) = miniaturi YouTube. Poze Facebook (când există) în `assets/img/fb/`.

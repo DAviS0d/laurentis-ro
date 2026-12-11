@@ -15,6 +15,7 @@
 - [Acasă](https://www.laurentis.ro/): prezentare, servicii, lucrări recente, recenzii, branduri
 - [Servicii](https://www.laurentis.ro/servicii.html): detalii pe fiecare serviciu și întrebări frecvente
 - [Lucrări](https://www.laurentis.ro/lucrari.html): galerie foto, clipuri și lista mașinilor pe care am lucrat
+- [CarPlay și Android Auto pe BMW](https://www.laurentis.ro/bmw-carplay-android-auto.html): activare Apple CarPlay și Android Auto custom pe iDrive NBT EVO, plus CarPlay și Android Auto pe unitățile mai vechi ID4, pe ecranul original
 - [Contact](https://www.laurentis.ro/contact.html): telefon, WhatsApp, hartă, formular de cerere ofertă
 
 ## Servicii
@@ -25,6 +26,8 @@
 - Insonorizări auto complete (uși, podea, plafon, portbagaj), inclusiv dube și camioane
 - Lumini ambientale LED statice și dinamice
 - Alarme auto, stații radio CB și antene (montaj și calibrare), evacuări electronice Thor
+
+- Specialitate BMW: activare Apple CarPlay și Android Auto custom pe iDrive NBT EVO; CarPlay și Android Auto pe unitățile mai vechi ID4 (fără tabletă, pe ecranul original)
 
 ## Zonă deservită
 
