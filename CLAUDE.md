@@ -21,6 +21,8 @@ Site de prezentare pentru **Laurentis Sound**, magazin + atelier car audio & mul
 - Meniul trece în ☰ sub 1300px (încape cu butonul de limbă).
 - `404.html` autonom (merge și pe GitHub Pages în /laurentis-ro/, și pe laurentis.ro).
 
+- Mărcile sunt linkuri spre site-urile oficiale (chips `a.brand-chip` pe index, `a.brand-link` pe servicii), în ambele limbi. Fără link: Meta, Avanti, Storm (nu au site oficial activ). Teyes → teyes.cn, Steelmate → en.steel-mate.com (steelmate.com e altă firmă!), Reiss → reissaudio.com.tr.
+
 ## Date confirmate
 - Tel 0745 322 712 (are WhatsApp — confirmat pe pagina de Facebook), fix 0350 808 369 (neconfirmat dacă mai e activ), office@laurentis.ro.
 - Facebook: facebook.com/LaurentisSound (~460 urmăritori, 100% recomandă din 8 recenzii). YouTube: @Laurentis_Sound.

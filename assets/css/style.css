@@ -251,6 +251,9 @@ p{margin:0 0 1em}
 .svc-detail li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--brand)}
 .svc-detail .brands-inline{font-size:.88rem;color:var(--dim)}
 .svc-detail .brands-inline b{color:var(--muted);font-weight:600}
+a.brand-chip{display:inline-block}
+.brand-link{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(59,163,255,.45);text-underline-offset:3px;transition:color .2s}
+.brand-link:hover{color:var(--brand)}
 @media (max-width:900px){.svc-detail{grid-template-columns:1fr}.svc-detail:nth-child(even) .svc-detail__media{order:0}}
 
 .svc-index{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
