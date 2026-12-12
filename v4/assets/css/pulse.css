@@ -1,0 +1,76 @@
+/* V4 — motion study */
+.pressure{position:absolute;inset:0 auto 0 -9%;width:110%;height:100%;pointer-events:none}
+.figure-id{z-index:1}
+.dial{display:none;pointer-events:none}
+.photo-rail{order:-1;position:relative;align-self:center;flex:1;margin-right:clamp(10px,2vw,40px);height:2px;background:var(--line)}
+.photo-rail::after{content:"";position:absolute;inset:0 auto 0 var(--start,0%);width:var(--extent,0%);background:var(--brand)}
+@media(hover:hover) and (pointer:fine) and (min-width:760px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ body.using-dial:not(.motion-paused),body.using-dial:not(.motion-paused) *{cursor:none!important}
+ .using-dial:not(.motion-paused) .dial{display:block;position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+ .dial-point,.dial-bezel{position:absolute;left:0;top:0;width:0;height:0}
+ .dial-point::after{content:"";position:absolute;inset:-4px;background:var(--brand);border-radius:50%;box-shadow:0 0 0 1.3px #fff;transition:opacity .15s,scale .2s}
+ .dial-face{position:absolute;left:0;top:0;translate:-50% -50%;width:34px;height:34px;border-radius:50%;border:1px solid #184bfaac;box-shadow:0 0 0 1px #ffffff90,inset 0 0 0 1px #ffffff60;display:flex;align-items:center;justify-content:center;gap:3px;transition:width .34s var(--ease),height .34s var(--ease),background .25s,scale .18s,border-color .2s}
+ .dial-face::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:repeating-conic-gradient(var(--brand) 0deg 3deg,transparent 3deg 30deg);mask:radial-gradient(closest-side,transparent 82%,#000 85%);transition:rotate .54s var(--ease),opacity .24s;opacity:.72}
+ .dial[data-mode=link] .dial-face{width:47px;height:47px;background:#184bfa10;border-color:#1d4cff}
+ .dial[data-mode=link] .dial-face::before{rotate:75deg;opacity:1}
+ .dial[data-mode=link] .dial-point::after{scale:.76}
+ .dial:is([data-mode=zoom],[data-mode=sound],[data-mode=video]) .dial-face{width:58px;height:58px;background:var(--brand);border-color:white}
+ .dial:is([data-mode=zoom],[data-mode=sound],[data-mode=video]) .dial-point::after{opacity:0}
+ .dial:is([data-mode=zoom],[data-mode=sound],[data-mode=video]) .dial-face::before{opacity:0}
+ .dial[data-mode=zoom] .dial-face::after{content:"";width:20px;height:20px;background:linear-gradient(white,white) center/2px 100% no-repeat,linear-gradient(white,white) center/100% 2px no-repeat}
+ .dial[data-mode=video] .dial-face::after{content:"";margin-left:4px;border-left:15px solid white;border-top:10px solid transparent;border-bottom:10px solid transparent}
+ .dial[data-mode=sound] i{width:2px;height:24px;border-radius:3px;background:white;animation:levels .63s ease-in-out infinite alternate}
+ .dial[data-mode=sound] i:nth-child(2){animation-delay:-.4s}
+ .dial[data-mode=sound] i:nth-child(3){animation-delay:-.22s}
+ .dial[data-mode=sound] i:nth-child(4){animation-delay:-.56s}
+ .dial[data-mode=sound] i:nth-child(5){animation-delay:-.1s}
+ @keyframes levels{from{transform:scaleY(.21)}to{transform:scaleY(1)}}
+ .dial.down .dial-face{scale:.74}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js body:not(.motion-paused) .reveal.awaiting:not(.in):not(:focus-within){opacity:0}
+ .intro-copy h1{animation:none}
+ .intro h1 span,.page-hero h1,.section-head.in h2,.kit-head.in h2{animation:ink-up .82s var(--ease) backwards}
+ .intro h1 span:nth-child(2){animation-delay:.105s}
+ .section-head.in .eyebrow::before,.kit-head.in .eyebrow::before{transform-origin:left;animation:draw-line .68s var(--ease) backwards}
+ .js .reveal.in:is(.photo,.split__media){animation:unmask .95s var(--ease) var(--delay,0ms) backwards}
+ .js .reveal.in:is(.photo,.split__media) img{animation:pull-back 1.15s var(--ease) var(--delay,0ms) backwards}
+ #projects .photo.in span{animation:rise .67s var(--ease) calc(.18s + var(--delay,0ms)) backwards}
+ .facts.in div,.brands.in a{animation:rise .58s var(--ease) backwards}
+ .facts.in div:nth-child(2),.brands.in a:nth-child(2n){animation-delay:.07s}
+ .facts.in div:nth-child(3),.brands.in a:nth-child(3n){animation-delay:.14s}
+ .facts.in div:nth-child(4),.brands.in a:nth-child(4n){animation-delay:.21s}
+ .home .svc.in::before{animation:rise .6s var(--ease) var(--delay) backwards}
+ .home .svc.in h3{animation:ink-up .62s var(--ease) var(--delay) backwards}
+ .motion-resumed .intro h1 span,.motion-resumed .reveal.seen *,.motion-resumed .reveal.seen ::before{animation:none!important}
+ .project-controls button,.part i,.btn{transition:scale .18s,background-color .26s,color .26s,box-shadow .3s}
+ .project-controls button:active,.part:active i,.btn:active{scale:.95}
+ .nav-open .nav{animation:unmask .4s var(--ease) backwards}
+ @keyframes ink-up{from{opacity:0;translate:0 .45em;clip-path:inset(0 -8% 100%)}to{opacity:1;translate:0;clip-path:inset(-20% -8% -30%)}}
+ @keyframes unmask{from{clip-path:inset(0 0 96% 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
+ @keyframes pull-back{from{scale:1.13}to{scale:1}}
+ @supports(animation-timeline:scroll()){
+  body:not(.motion-paused) .site-header::after{display:block;content:"";position:absolute;height:2px;inset:auto 0 -1px;transform-origin:left;background:var(--brand);animation:draw-line linear both;animation-timeline:scroll(root)}
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ body:not(.motion-paused) .btn--primary{position:relative;isolation:isolate;overflow:hidden}
+ body:not(.motion-paused) .btn--primary::before{content:"";position:absolute;inset:0;z-index:-1;background:#101114;clip-path:circle(0% at var(--fill-x,50%) var(--fill-y,50%));transition:clip-path .5s var(--ease)}
+ body:not(.motion-paused) .btn--primary:hover::before{clip-path:circle(148% at var(--fill-x,50%) var(--fill-y,50%))}
+ body:not(.motion-paused) .btn--primary:hover{background:var(--brand)}
+ body:not(.motion-paused) .header-call:hover{background:var(--text)}
+ body:not(.motion-paused) .header-call::before{background:var(--brand)}
+ body:not(.motion-paused) .cta .btn--primary::before{background:white}
+ body:not(.motion-paused) .cta .btn--primary:hover{background:var(--text);color:var(--text)}
+ .text-link{background:linear-gradient(currentColor,currentColor) 0 90%/0 1px no-repeat;transition:background-size .42s var(--ease)}
+ .text-link:hover{background-size:100% 1px}
+ .home .svc h3,.home .svc p{transition:translate .42s var(--ease)}
+ .home .svc{background-image:linear-gradient(#184bfa0c,#184bfa0c);background-size:0 100%;background-repeat:no-repeat;transition:background-size .58s var(--ease),color .25s}
+ .home .svc:hover{background-size:100% 100%;background-color:transparent}
+ .home .svc:hover h3{translate:10px 0}
+ .home .svc:hover p{translate:5px 0}
+ #projects .photo img,.photo img{transition:transform 1.14s var(--ease)}
+ .photo:hover img{transform:scale(1.075)}
+}
+@media(max-width:780px){.pressure{width:110%;left:-5%}}
+@media(forced-colors:active){.pressure{display:none}}
