@@ -1,0 +1,37 @@
+(() => {
+  const button = document.querySelector('.driver');
+  const label = button.querySelector('.driver-caption span');
+  const sign = button.querySelector('.driver-caption b');
+  const toggle = document.querySelector('.motion-toggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const en = document.documentElement.lang === 'en';
+  const unpacked = label.textContent;
+  button.disabled = false;
+  button.addEventListener('click', () => {
+    button.closest('.intro').classList.add('touched');
+    const packed = button.classList.toggle('packed');
+    label.textContent = packed ? (en ? 'Separate the parts' : 'Separă componentele') : unpacked;
+    sign.textContent = packed ? '−' : '+';
+  });
+
+  function updateControl() {
+    const paused = document.body.classList.contains('motion-paused');
+    toggle.hidden = reduced.matches;
+    toggle.title = paused
+      ? (en ? 'Resume animations' : 'Pornește animațiile')
+      : (en ? 'Pause animations' : 'Oprește animațiile');
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  toggle.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('motion-paused');
+    document.querySelector('.intro').classList.add('touched');
+    if (!paused) {
+      document.querySelectorAll('.reveal.in').forEach(el => el.classList.add('seen'));
+      document.body.classList.add('motion-resumed');
+    }
+    try { localStorage.setItem('ls-motion', paused ? 'off' : 'on'); } catch {}
+    updateControl();
+  });
+  reduced.addEventListener('change', updateControl);
+  updateControl();
+})();
