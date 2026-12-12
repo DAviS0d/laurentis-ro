@@ -14,7 +14,25 @@
     sign.textContent = packed ? '−' : '+';
   });
 
+  // Shift only the separated components. The outer button stays still.
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+  function centerArt() {
+    button.style.removeProperty('--px');
+    button.style.removeProperty('--py');
+  }
+  button.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reduced.matches || event.pointerType === 'touch' ||
+        button.classList.contains('packed') || document.body.classList.contains('motion-paused')) return;
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty('--px', ((event.clientX - rect.left) / rect.width - .5) * 28 + 'px');
+    button.style.setProperty('--py', ((event.clientY - rect.top) / rect.height - .5) * 22 + 'px');
+  });
+  button.addEventListener('pointerleave', centerArt);
+  button.addEventListener('pointercancel', centerArt);
+  button.addEventListener('click', centerArt);
+
   function updateControl() {
+    centerArt();
     const paused = document.body.classList.contains('motion-paused');
     toggle.hidden = reduced.matches;
     toggle.title = paused

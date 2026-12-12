@@ -178,3 +178,26 @@ h3{letter-spacing:-.038em;line-height:1.16}
  .intro-copy,.drawing{min-width:0}
  .btn-row .btn{max-width:100%;white-space:normal;text-align:center}
 }
+
+/* The pressure waves start just behind the assembled front rim. */
+.driver-waves{position:absolute;inset:0;width:100%;height:100%;color:var(--brand);pointer-events:none}
+.driver-waves ellipse{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .driver.packed .driver-waves ellipse{animation:sound-front 1.5s .68s cubic-bezier(.17,.56,.52,.92) 2}
+ .driver.packed .driver-waves ellipse:nth-child(2){animation-delay:.84s}
+ .driver.packed .driver-waves ellipse:nth-child(3){animation-delay:1s}
+ @keyframes sound-front{
+  from{opacity:0;transform:translateX(-4px) scale(.97)}
+  20%{opacity:.95}
+  to{opacity:0;transform:translateX(-127px) scale(1.19)}
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .driver-art img{transition:transform .93s var(--ease),opacity .45s,translate .38s ease-out}
+ .driver:not(.packed) .part-rim{--depth:1}
+ .driver:not(.packed) .part-cone{--depth:.56}
+ .driver:not(.packed) .part-spider{--depth:.23}
+ .driver:not(.packed) .part-basket{--depth:-.32}
+ .driver:not(.packed) .part-magnet{--depth:-.72}
+ body:not(.motion-paused) .driver:not(.packed) img{translate:calc(var(--px,0px) * var(--depth,0)) calc(var(--py,0px) * var(--depth,0))}
+}

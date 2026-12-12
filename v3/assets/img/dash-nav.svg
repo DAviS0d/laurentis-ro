@@ -5,8 +5,6 @@
   <path d="M34 0H142L92 78L34 73ZM203 120L250 82L310 102V166H206Z" fill="#a2d4b8"/>
   <path d="M123 166Q112 126 186 112T267 0" fill="none" stroke="#7ab6ff" stroke-width="18"/>
   <path d="M34 62L303 142M103 166L201 1M71 168L102 112L36 89M144 3L229 84L303 24M35 32L171 61L235 8M252 163L283 103L303 80M126 6L74 166M165 165L282 1M35 133L128 124L223 74L310 87" stroke="#fff" stroke-width="6" fill="none"/>
-  <path d="M155 148L171 107L118 86L148 45L228 60L253 18" fill="none" stroke="white" stroke-width="17"/>
-  <path d="M155 148L171 107L118 86L148 45L228 60L253 18" fill="none" stroke="#184bfa" stroke-width="10"/>
   <rect x="42" y="9" width="89" height="39" rx="8" fill="#124b3d"/>
   <path d="M56 37V25H69M65 20L70 25L65 30" stroke="#fff" stroke-width="3.2"/>
   <text x="77" y="34" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="16">250 m</text>
@@ -14,7 +12,6 @@
   <path d="M232 133V145M238 133L228 139L238 145M285 133V145M279 133L289 139L279 145M255 131V147M262 131V147" stroke="#fff" stroke-width="3"/>
   <circle cx="158" cy="135" r="20" fill="#184bfa" stroke="white" stroke-width="3"/>
   <path d="M161 122L166 148L157 140L145 142Z" fill="#fff"/>
-  <circle cx="252" cy="19" r="11" fill="#ef4642" stroke="white" stroke-width="3"/>
   <path d="M7 0H32V168H7Q0 168 0 161V7Q0 0 7 0" fill="#262b37"/>
   <circle cx="16" cy="25" r="11" fill="#438bff"/><circle cx="16" cy="63" r="11" fill="#39bc76"/><circle cx="16" cy="101" r="11" fill="#fc6460"/>
   <path d="M11 30L16 18L21 30L16 27Z" fill="#fff"/>

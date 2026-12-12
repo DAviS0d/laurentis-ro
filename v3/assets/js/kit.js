@@ -18,6 +18,9 @@
   const tip = note.textContent;
   const clock = kit.querySelector('time');
   const wave = kit.querySelector('.kit-wave');
+  const glow = scene.querySelector('.led-glow');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOn = () => !reduced.matches && !document.body.classList.contains('motion-paused');
   const ledNames = ['blue','teal','purple','pink','red','amber'];
   const selected = new Set();
   let color = 0;
@@ -27,6 +30,7 @@
 
   // One uninterrupted audio source. Only the two audio products change its EQ.
   let context, highPass, lowPass, clarity, bass, volume, lastProfile;
+  let analyser, spectrum, frame, lastSample = 0;
   function tune() {
     const speakers = installed('difuzoare');
     const sub = installed('subwoofer');
@@ -61,7 +65,13 @@
     bass = eq('lowshelf',105);
     volume = context.createGain();
     volume.gain.value = 0;
-    context.createMediaElementSource(audio).connect(highPass).connect(lowPass)
+    // Read the track before EQ so audio upgrades never change the interior.
+    analyser = context.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = .58;
+    analyser.maxDecibels = -18;
+    spectrum = new Uint8Array(analyser.frequencyBinCount);
+    context.createMediaElementSource(audio).connect(analyser).connect(highPass).connect(lowPass)
       .connect(clarity).connect(bass).connect(volume).connect(context.destination);
     tune();
   }
@@ -90,6 +100,7 @@
     if (audioKit.length) params.append('serviciu','audio');
     audioKit.forEach(key => params.append('kit',key));
     if (selected.has('lumini')) params.set('culoare',ledNames[color]);
+    if (!installed('lumini')) glow.style.removeProperty('opacity');
     quote.href = 'contact.html' + (count ? '?'+params : '') + '#oferta';
     tune();
   }
@@ -127,7 +138,38 @@
     clock.textContent = '0:'+String(Math.floor(audio.currentTime)).padStart(2,'0');
     bars.forEach((bar,i) => bar.classList.toggle('lit',i < audio.currentTime/20*bars.length));
   }
+  // The permanent LED line stays lit. Only the soft glow follows bass energy.
+  function animateMusic(now) {
+    frame = requestAnimationFrame(animateMusic);
+    if (now - lastSample < 33) return;
+    lastSample = now;
+    analyser.getByteFrequencyData(spectrum);
+    if (installed('lumini')) {
+      const bassEnd = Math.max(2, Math.round(150 * analyser.fftSize / context.sampleRate));
+      let peak = 0;
+      for (let i = 1; i <= bassEnd; i++) peak = Math.max(peak, spectrum[i]);
+      glow.style.opacity = .24 + .76 * (peak / 255) ** 4;
+    }
+    bars.forEach((bar,i) => {
+      const bin = Math.min(spectrum.length - 1, Math.round(2 ** (i * 8 / bars.length)));
+      const level = spectrum[bin] / 255;
+      bar.style.transform = 'scaleY(' + (.48 + .68 * level * level) + ')';
+    });
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    if (!audio.paused && analyser && motionOn()) {
+      frame = requestAnimationFrame(animateMusic);
+    } else {
+      glow.style.removeProperty('opacity');
+      bars.forEach(bar => bar.style.removeProperty('transform'));
+    }
+  }
+  reduced.addEventListener('change', syncMotion);
+  document.querySelector('.motion-toggle').addEventListener('click', syncMotion);
+
   function state() {
+    syncMotion();
     const active = !audio.paused;
     play.classList.toggle('playing',active);
     play.title = active ? (en ? 'Pause music' : 'Pauză') : playLabel;

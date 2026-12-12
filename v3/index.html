@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://davis0d.github.io/laurentis-ro/v3/assets/img/laurentis-cover.png">
 <link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/kit.css">
+<link rel="stylesheet" href="assets/css/kit.css?v=motion1">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -78,7 +78,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/studio.css?v=motion1">
 </head>
 <body class="home">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -148,6 +148,13 @@
       <span class="figure-id">Fig. 01 &nbsp;/&nbsp; Difuzor</span>
       <button class="driver" type="button" disabled>
         <span class="driver-art" aria-hidden="true">
+            <svg class="driver-waves" viewBox="0 0 720 600" fill="none" stroke="currentColor">
+              <g transform="translate(338 305) rotate(26)">
+                <ellipse rx="101" ry="192" stroke-width="2.6"/>
+                <ellipse rx="101" ry="192" stroke-width="1.7"/>
+                <ellipse rx="101" ry="192" stroke-width="1.2"/>
+              </g>
+            </svg>
             <img class="part-field" width="720" height="600" src="assets/img/driver-field.svg" alt="">
             <img class="part-magnet" width="720" height="600" src="assets/img/driver-magnet.svg" alt="">
             <img class="part-basket" width="720" height="600" src="assets/img/driver-basket.svg" alt="">
@@ -225,15 +232,34 @@
               <filter id="led-core" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
             </defs>
             <g stroke="currentColor">
-              <use href="#led-line" stroke-width="36" opacity=".62" filter="url(#led-spread)"/>
-              <use href="#led-line" stroke-width="14" filter="url(#led-core)"/>
+              <g class="led-glow">
+                <use href="#led-line" stroke-width="42" opacity=".72" filter="url(#led-spread)"/>
+                <use href="#led-line" stroke-width="14" filter="url(#led-core)"/>
+              </g>
               <use href="#led-line" stroke-width="10"/>
               <use href="#led-line" stroke-width="2.5" stroke="white" opacity=".88"/>
             </g>
           </svg>
-          <img class="kit-cluster" src="assets/img/dash-cluster.svg" alt="" loading="lazy">
+          <div class="kit-cluster" aria-hidden="true">
+            <img src="assets/img/dash-cluster.svg" width="233" height="100" alt="" loading="lazy">
+            <svg viewBox="0 0 233 100" fill="none" stroke="#ceffff" stroke-width="7" stroke-linecap="round">
+              <path pathLength="1" d="M22 76Q-1 35 33 18T84 46"/>
+              <path pathLength="1" d="M210 76Q233 35 199 18T148 46"/>
+            </svg>
+          </div>
           <img class="kit-wheel" src="assets/img/dash-wheel.svg" alt="" loading="lazy">
-          <img class="kit-nav" src="assets/img/dash-nav.svg" alt="" loading="lazy">
+          <div class="kit-nav" aria-hidden="true">
+            <img src="assets/img/dash-nav.svg?v=motion1" width="336" height="194" alt="" loading="lazy">
+            <svg viewBox="0 0 336 194" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(13 13)">
+                <defs><path id="map-route" pathLength="1" d="M167 113L171 107L118 86L148 45L228 60L252 19"/></defs>
+                <use href="#map-route" stroke="white" stroke-width="17"/>
+                <use href="#map-route" stroke="#184bfa" stroke-width="10"/>
+                <circle class="map-ring" cx="252" cy="19" r="13" stroke="#ef4642" stroke-width="3"/>
+                <circle class="map-pin" cx="252" cy="19" r="11" fill="#ef4642" stroke="white" stroke-width="3"/>
+              </g>
+            </svg>
+          </div>
         </div>
         <div class="kit-deck">
           <button type="button" class="kit-play" aria-label="Pornește muzica">
@@ -488,7 +514,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/driver.js" defer></script>
-<script src="assets/js/kit.js" defer></script>
+<script src="assets/js/driver.js?v=motion1" defer></script>
+<script src="assets/js/kit.js?v=motion1" defer></script>
 </body>
 </html>
