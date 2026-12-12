@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 233 100" fill="none" stroke="#15171a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="1" y="1" width="231" height="98" rx="39" fill="#101626" stroke="#131519" stroke-width="2"/>
+ <path d="M22 76Q-1 35 33 18T84 46M210 76Q233 35 199 18T148 46" stroke="#316aff" stroke-width="8"/>
+ <path d="M22 76Q-1 35 33 18M210 76Q233 35 199 18" stroke="#75eaff" stroke-width="6"/>
+ <path d="M32 73Q12 43 40 27M200 73Q220 43 192 27" stroke="#fff" stroke-width="4" stroke-dasharray="2 7"/>
+ <g fill="#fff" stroke="none" font-family="Arial,sans-serif" text-anchor="middle">
+  <text x="64" y="68" font-size="27" font-weight="700">0</text><text x="64" y="83" font-size="12">km/h</text>
+  <text x="168" y="68" font-size="26" font-weight="700">P</text><text x="168" y="83" font-size="12">AUTO</text>
+ </g>
+ <path d="M81 86L110 22M151 86L122 22" stroke="#5fe3ff" stroke-width="3"/>
+ <path d="M102 78L105 53L110 42H122L127 53L130 78Z" fill="#3573ff" stroke="#fff" stroke-width="1.5"/>
+ <path d="M110 57H122" stroke="white" stroke-width="3"/>
+
+</svg>

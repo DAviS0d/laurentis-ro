@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://davis0d.github.io/laurentis-ro/v3/assets/img/laurentis-cover.png">
 <link rel="preload" href="../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/listen.css">
+<link rel="stylesheet" href="../assets/css/kit.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -195,55 +195,97 @@
     </div>
   </section>
 
-  <!-- Stereo demo -->
-  <section id="interior" class="listen wrap" aria-labelledby="listen-title" hidden>
-    <div class="listen-copy">
-      <p class="eyebrow">Audio demo</p>
-      <h2 id="listen-title">Move the sound<span>.</span></h2>
-      <p class="listen-tip" id="listen-tip">Play the track and drag the blue dot around the car. Try it with headphones.</p>
-      <div class="listen-deck">
-        <button type="button" class="listen-play" aria-label="Play music">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+  <!-- Configurator -->
+  <section id="interior" class="kit wrap" aria-labelledby="kit-title" hidden>
+    <div class="kit-head">
+      <div>
+        <p class="eyebrow">Configurator</p>
+        <h2 id="kit-title">Build your setup<span>.</span></h2>
+      </div>
+      <button class="kit-reset" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3v6h6M4 9a9 9 0 1 1 0 7"/></svg>Reset
+      </button>
+    </div>
+
+    <div class="kit-grid">
+      <div class="kit-demo">
+        <div class="kit-bar">
+          <span>Fig. 02 / Interior</span>
+          <button type="button" class="kit-compare" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16l-5-5M20 16H4l5 5"/></svg>
+            <span>Compare with stock</span>
+          </button>
+        </div>
+        <div class="kit-scene" role="img" aria-label="Dashboard with factory radio and analogue dials">
+          <img width="1260" height="610" src="../assets/img/dash.svg" alt="" loading="lazy">
+          <svg viewBox="0 0 1260 610" class="kit-led" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <path id="led-line" d="M14 284L88 306L113 356 M1146 356L1172 306L1246 284 M117 286L470 298L504 314H756L790 298L1143 286"/>
+              <filter id="led-spread" x="-10%" y="-120%" width="120%" height="340%"><feGaussianBlur stdDeviation="15"/></filter>
+              <filter id="led-core" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+            <g stroke="currentColor">
+              <use href="#led-line" stroke-width="36" opacity=".62" filter="url(#led-spread)"/>
+              <use href="#led-line" stroke-width="14" filter="url(#led-core)"/>
+              <use href="#led-line" stroke-width="10"/>
+              <use href="#led-line" stroke-width="2.5" stroke="white" opacity=".88"/>
+            </g>
+          </svg>
+          <img class="kit-cluster" src="../assets/img/dash-cluster.svg" alt="" loading="lazy">
+          <img class="kit-wheel" src="../assets/img/dash-wheel.svg" alt="" loading="lazy">
+          <img class="kit-nav" src="../assets/img/dash-nav.svg" alt="" loading="lazy">
+        </div>
+        <div class="kit-deck">
+          <button type="button" class="kit-play" aria-label="Play music">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+          </button>
+          <div class="kit-track"><strong>Hear the difference</strong><span>Factory audio</span></div>
+          <div class="kit-wave" aria-hidden="true"></div>
+          <time>0:00</time>
+          <audio preload="none" src="../assets/audio/atelier.mp3" loop></audio>
+        </div>
+        <p class="kit-note" role="status">Switch speakers as you listen. Audio is simulated.</p>
+      </div>
+
+      <div class="kit-options" role="group" aria-label="Choose your equipment">
+        <button type="button" class="part" data-product="navigatie" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-screen"/></svg>
+          <span><strong>Navigation</strong><small>CarPlay and Android Auto</small></span>
+          <i aria-hidden="true"></i>
         </button>
-        <div class="listen-track">
-          <div class="listen-meta"><strong>Workshop 01</strong><span>0:00 / 0:20</span></div>
-          <div class="listen-wave" aria-hidden="true"></div>
+        <button type="button" class="part" data-product="difuzoare" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-speaker"/></svg>
+          <span><strong>Upgraded speakers</strong><small>Clearer vocals and more detailed highs</small></span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="part" data-product="subwoofer" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-layers"/></svg>
+          <span><strong>Subwoofer</strong><small>Deeper bass</small></span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="part" data-product="ceasuri" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a10 10 0 1 1 18 0ZM12 5v2M5.5 9l1.4 1.4M18.5 9l-5.3 5.3"/><circle cx="12" cy="15.5" r="1.6"/></svg>
+          <span><strong>Digital instruments</strong><small>A display replaces the analogue dials</small></span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="part" data-product="lumini" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-light"/></svg>
+          <span><strong>Ambient lighting</strong><small>LED strips on the dash and doors</small></span>
+          <i aria-hidden="true"></i>
+        </button>
+        <div class="kit-colors" role="group" aria-label="Choose your lighting colour">
+          <button type="button" style="--shade:#184bfa" aria-label="Blue" title="Blue" aria-pressed="false"></button>
+          <button type="button" style="--shade:#008c91" aria-label="Teal" title="Teal" aria-pressed="false"></button>
+          <button type="button" style="--shade:#8b35f5" aria-label="Purple" title="Purple" aria-pressed="false"></button>
+          <button type="button" style="--shade:#ef2692" aria-label="Pink" title="Pink" aria-pressed="false"></button>
+          <button type="button" style="--shade:#eb2f25" aria-label="Red" title="Red" aria-pressed="false"></button>
+          <button type="button" style="--shade:#ff8c00" aria-label="Amber" title="Amber" aria-pressed="false"></button>
         </div>
-        <audio preload="none" src="../assets/audio/atelier.mp3"></audio>
-      </div>
-      <p class="listen-info" role="status">Stereo simulation. We fine-tune your system in the car by ear.</p>
-    </div>
-
-    <div class="listen-plan">
-      <div class="listen-car">
-        <img src="../assets/img/car-plan.svg" alt="" width="480" height="900" loading="lazy" draggable="false">
-        <div class="listen-field" aria-hidden="true">
-          <i class="source"></i><i class="source"></i><i class="source"></i><i class="source"></i>
-          <span class="listen-target"></span>
+        <div class="kit-foot">
+          <span class="kit-count" role="status">0 products</span>
+          <a class="btn btn--primary" href="contact.html#oferta">Get a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <span class="plan-legend">FIG. 02</span>
-    </div>
-
-    <div class="listen-controls">
-      <h3>Sound position</h3>
-      <div class="listen-presets" role="group" aria-label="Presets">
-        <button type="button" data-x="0" data-y="0" aria-pressed="true">Centre</button>
-        <button type="button" data-x="-68" data-y="-64" aria-pressed="false">Driver</button>
-        <button type="button" data-x="68" data-y="-64" aria-pressed="false">Passenger</button>
-        <button type="button" data-x="0" data-y="76" aria-pressed="false">Rear seats</button>
-      </div>
-      <div class="listen-axis">
-        <label for="balance">Balance</label><output for="balance"></output>
-        <input id="balance" type="range" min="-100" max="100" step="1" value="0">
-        <span>Left</span><span>Right</span>
-      </div>
-      <div class="listen-axis">
-        <label for="depth">Fader</label><output for="depth"></output>
-        <input id="depth" type="range" min="-100" max="100" step="1" value="0">
-        <span>Front</span><span>Rear</span>
-      </div>
-      <a class="text-link" href="contact.html?serviciu=audio#oferta">Get an audio quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
@@ -447,6 +489,6 @@
 
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/driver.js" defer></script>
-<script src="../assets/js/listen.js" defer></script>
+<script src="../assets/js/kit.js" defer></script>
 </body>
 </html>

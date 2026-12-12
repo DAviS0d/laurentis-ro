@@ -261,12 +261,26 @@
   /* ---- Formular cerere ofertă → WhatsApp sau email ---- */
   const form = document.getElementById('quote-form');
   if (form) {
-    // Preselectează serviciul din link (contact.html?serviciu=lumini)
-    const pre = new URLSearchParams(location.search).get('serviciu');
-    if (pre) {
-      const box = form.querySelector(`input[name="servicii"][value="${CSS.escape(pre)}"]`);
-      if (box) box.checked = true;
+    // Accept both a single service link and the configurator's combined selection.
+    const options = new URLSearchParams(location.search);
+    const services = new Set(options.getAll('serviciu'));
+    form.querySelectorAll('input[name="servicii"]').forEach(input => {
+      if (services.has(input.value)) input.checked = true;
+    });
+    const details = [];
+    const kit = options.getAll('kit');
+    if (services.has('audio')) {
+      if (kit.includes('difuzoare')) details.push(EN ? 'Upgraded speakers' : 'Difuzoare dedicate');
+      if (kit.includes('subwoofer')) details.push('Subwoofer');
     }
+    const ledIndex = ['blue','teal','purple','pink','red','amber'].indexOf(options.get('culoare'));
+    if (services.has('lumini') && ledIndex >= 0) {
+      const shades = EN ? ['blue','teal','purple','pink','red','amber']
+        : ['albastru','turcoaz','violet','roz','roșu','chihlimbar'];
+      details.push((EN ? 'LED lighting – ' : 'Lumini LED – ') + shades[ledIndex]);
+    }
+    const message = form.elements.namedItem('mesaj');
+    if (details.length && !message.value) message.value = details.join(' · ');
 
     const buildMessage = () => {
       const d = new FormData(form);
